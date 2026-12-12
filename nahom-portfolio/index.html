@@ -1,0 +1,433 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Nahom Dereje Portfolio</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Montserrat:wght@400;500;600;700&display=swap">
+<style>
+/* Layout: one-screen "game menu" home, then three tabbed views (Profil, Project, Contact) under a sticky pill nav. Dark navy ground with a blue glow; one red D-shaped portrait as the single loud moment. */
+:root {
+  --bg: #03060c;
+  --bg-2: #08141f;
+  --glow: #0d5a8a;
+  --red: #b3142b;
+  --silver: #c4c8ce;
+  --text: #e8ebf0;
+  --muted: #8c97a6;
+  --pill: #bcd9f5;
+  --pill-ink: #0a1a2b;
+  --line: rgba(255,255,255,.12);
+  --font-display: "Anton", "Impact", "Arial Narrow", sans-serif;
+  --font-body: "Montserrat", system-ui, -apple-system, "Segoe UI", sans-serif;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { background: var(--bg); }
+body {
+  margin: 0;
+  min-height: 100%;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 15px;
+  line-height: 1.6;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 0 32px;
+}
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--bg); }
+a { color: inherit; }
+img { display: block; max-width: 100%; }
+:focus-visible { outline: 2px solid var(--pill); outline-offset: 3px; }
+h1, h2, h3, p { margin: 0; }
+
+.wrap { width: 100%; max-width: 1080px; margin-inline: auto; }
+
+/* header */
+.top {
+  position: sticky; top: env(safe-area-inset-top, 0px); z-index: 9;
+  background: linear-gradient(var(--bg) 70%, transparent);
+  padding-block: 14px 18px;
+}
+.top .wrap { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 12px; }
+.mark {
+  font-family: var(--font-display); font-size: 26px; line-height: 1; letter-spacing: .02em;
+  text-decoration: none; color: #fff; width: max-content;
+  border: 2px solid #fff; padding: 4px 6px 2px; transform: skewX(-8deg);
+}
+.nav { display: flex; gap: 4px; padding: 4px; border-radius: 999px; background: rgba(255,255,255,.05); border: 1px solid var(--line); }
+.nav a {
+  text-decoration: none; font-size: 10px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase;
+  padding: 6px 12px; border-radius: 999px; color: var(--muted); white-space: nowrap;
+}
+.nav a:hover { color: var(--text); }
+.nav a[aria-current="page"] { background: var(--pill); color: var(--pill-ink); }
+
+/* views */
+.view { padding-block: 8px 24px; }
+@media (prefers-reduced-motion: no-preference) {
+  .view:not([hidden]) { animation: rise .45s ease both; }
+  @keyframes rise { from { opacity: 0; transform: translateY(10px); } }
+}
+.glow { position: relative; isolation: isolate; }
+.glow::before {
+  content: ""; position: absolute; inset: -120px -9999px auto; height: 620px; z-index: -1; pointer-events: none;
+  background: radial-gradient(ellipse 55% 70% at 85% 0%, rgba(13,90,138,.55), transparent 70%);
+}
+
+/* home */
+.hero {
+  display: grid; grid-template-columns: minmax(0, 300px) 1fr; align-items: center; gap: clamp(20px, 5vw, 56px);
+  min-height: 300px;
+}
+.d-shape {
+  aspect-ratio: 1.15 / 1; width: 100%; background: var(--red);
+  border-radius: 0 999px 999px 0; overflow: hidden; margin-left: calc(-1 * max(16px, env(safe-area-inset-left, 0px)));
+  width: calc(100% + max(16px, env(safe-area-inset-left, 0px)));
+}
+.d-shape img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 20%; }
+.title-row { display: flex; align-items: baseline; flex-wrap: wrap; gap: 6px 18px; }
+.title {
+  font-family: var(--font-display); font-weight: 400; text-transform: uppercase; line-height: .95;
+  font-size: clamp(54px, 11vw, 112px); color: var(--silver); letter-spacing: .01em;
+}
+.year { font-family: var(--font-display); font-size: clamp(26px, 4vw, 40px); color: var(--muted); letter-spacing: .06em; }
+.role { display: flex; align-items: center; gap: 10px; margin-top: 18px; font-size: 11px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; }
+.role i { width: 11px; height: 11px; background: #fff; display: inline-block; }
+.menu { display: flex; flex-direction: column; align-items: center; gap: 2px; margin: 40px auto 0; padding: 0; list-style: none; }
+.menu a {
+  display: block; padding: 6px 28px; text-decoration: none; font-size: 11px; font-weight: 600; letter-spacing: .22em; text-transform: uppercase; color: var(--muted);
+  transition: color .15s, letter-spacing .15s;
+}
+.menu a:hover, .menu a:focus-visible { color: #fff; letter-spacing: .3em; }
+.menu a::before { content: ""; display: inline-block; width: 0; height: 1px; background: #fff; vertical-align: middle; margin-right: 0; transition: width .15s, margin .15s; }
+.menu a:hover::before, .menu a:focus-visible::before { width: 14px; margin-right: 10px; }
+.menu-hint { text-align: center; margin-top: 18px; font-size: 11px; color: var(--muted); }
+
+/* profil */
+.profile { display: grid; grid-template-columns: minmax(0, 320px) 1fr; gap: clamp(24px, 5vw, 64px); align-items: start; }
+.portrait { position: relative; text-align: center; }
+.portrait .hello { font-size: 12px; letter-spacing: .16em; color: var(--muted); text-transform: uppercase; }
+.portrait .name { font-family: var(--font-display); font-size: 22px; letter-spacing: .08em; text-transform: uppercase; color: var(--silver); margin-bottom: 10px; }
+.portrait .frame { position: relative; border-radius: 4px; overflow: hidden; background: radial-gradient(circle at 50% 45%, #0d6aa8, #04101c 70%); }
+.portrait img { width: 100%; aspect-ratio: 450 / 618; object-fit: cover; mix-blend-mode: normal; }
+h2.sec { font-family: var(--font-display); font-weight: 400; font-size: 24px; letter-spacing: .06em; text-transform: uppercase; color: var(--silver); margin-bottom: 10px; }
+.about p { font-size: 14px; line-height: 1.75; color: #b9c2ce; max-width: 62ch; }
+.block { margin-top: 28px; }
+.skills { display: flex; flex-wrap: wrap; gap: 14px; }
+.skill { display: grid; justify-items: center; gap: 6px; width: 54px; }
+.skill b {
+  width: 46px; height: 46px; border-radius: 12px; display: grid; place-items: center;
+  font-family: var(--font-body); font-weight: 700; font-size: 17px;
+}
+.skill span { font-size: 9px; color: var(--muted); letter-spacing: .06em; text-transform: uppercase; text-align: center; line-height: 1.2; }
+.s-pr { background: #00005b; color: #9999ff; border: 1px solid #9999ff55; }
+.s-ae { background: #00005b; color: #d291ff; border: 1px solid #d291ff55; }
+.s-dv { background: #12161c; color: #f5a623; border: 1px solid #f5a62355; }
+.s-bl { background: #1b1b1f; color: #ff8a1f; border: 1px solid #ff8a1f55; }
+.s-pa { background: #2f8cff; color: #fff; border-radius: 50% !important; }
+.s-ps { background: #001e36; color: #31a8ff; border: 1px solid #31a8ff55; }
+.s-lr { background: #001a33; color: #74b7ff; border: 1px solid #74b7ff55; }
+.s-cc { background: #fff; color: #000; }
+.s-sn { background: #fff; color: #2da44e; }
+.s-pi { background: linear-gradient(135deg, #7b3cf0, #e24bd0); color: #fff; }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 24px 32px; }
+.item { font-size: 12px; color: #c4ccd8; }
+.item small { display: block; color: var(--muted); font-size: 11px; }
+.item strong { color: #fff; font-weight: 600; }
+.dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--muted); margin-right: 8px; }
+.langs { display: grid; gap: 10px; max-width: 360px; }
+.lang { display: grid; grid-template-columns: 86px 1fr 40px; align-items: center; gap: 12px; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: #c4ccd8; }
+.lang .bar { height: 4px; border-radius: 4px; background: rgba(255,255,255,.1); overflow: hidden; }
+.lang .bar i { display: block; height: 100%; background: var(--pill); border-radius: 4px; }
+.lang em { font-style: normal; text-align: right; font-variant-numeric: tabular-nums; color: var(--muted); }
+
+/* project */
+.heading { text-align: center; margin-bottom: 22px; }
+.heading h2 { font-family: var(--font-display); font-weight: 400; font-size: clamp(26px, 4vw, 34px); letter-spacing: .06em; text-transform: uppercase; color: var(--silver); }
+.heading h2 sup { font-family: var(--font-body); font-size: 10px; font-weight: 600; letter-spacing: .1em; color: var(--muted); margin-left: 6px; vertical-align: super; }
+.grid { display: grid; grid-template-columns: repeat(12, 1fr); grid-auto-rows: 64px; gap: 8px; }
+.tile { position: relative; overflow: hidden; background: #0c1520; border-radius: 3px; }
+.tile img { width: 100%; height: 100%; object-fit: cover; transition: transform .4s ease; }
+.tile:hover img { transform: scale(1.05); }
+.tile figcaption {
+  position: absolute; inset: auto 0 0 0; padding: 22px 10px 8px; font-size: 10px; letter-spacing: .12em; text-transform: uppercase; font-weight: 600;
+  background: linear-gradient(transparent, rgba(0,0,0,.8)); opacity: 0; transition: opacity .2s;
+}
+.tile:hover figcaption, .tile:focus-within figcaption { opacity: 1; }
+.t1 { grid-column: 1 / 4; grid-row: 1 / 7; }
+.t2 { grid-column: 4 / 7; grid-row: 1 / 3; }
+.t3 { grid-column: 7 / 10; grid-row: 1 / 3; }
+.t4 { grid-column: 10 / 13; grid-row: 1 / 3; }
+.t5 { grid-column: 4 / 7; grid-row: 3 / 7; }
+.t6 { grid-column: 7 / 10; grid-row: 3 / 7; }
+.t7 { grid-column: 10 / 13; grid-row: 3 / 7; }
+.logos { grid-column: 1 / 4; grid-row: 5 / 7; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.logo { display: grid; place-items: center; font-family: var(--font-display); font-size: 40px; transform: skewX(-8deg); border-radius: 3px; }
+.logo.w { background: #fff; color: #000; }
+.logo.b { background: #000; color: #fff; border: 1px solid var(--line); }
+
+.reels { display: flex; flex-wrap: wrap; justify-content: center; gap: 28px; }
+.reel { margin: 0; width: min(100%, 300px); }
+.reel video { display: block; width: 100%; aspect-ratio: 9 / 16; background: #000; border-radius: 10px; border: 1px solid var(--line); object-fit: contain; }
+.reel figcaption { margin-top: 10px; display: grid; gap: 2px; font-size: 12px; color: var(--muted); line-height: 1.5; }
+.reel figcaption strong { color: var(--text); font-size: 12px; letter-spacing: .1em; text-transform: uppercase; }
+.heading.more { margin-top: 56px; }
+.logos-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 24px; }
+.logo-vid { margin: 0; min-width: 0; }
+.logo-vid video { display: block; width: 100%; aspect-ratio: 16 / 9; background: #000; border-radius: 10px; border: 1px solid var(--line); object-fit: contain; }
+.logo-vid figcaption { margin-top: 10px; display: grid; gap: 2px; font-size: 12px; color: var(--muted); line-height: 1.5; }
+.logo-vid figcaption strong { color: var(--text); font-size: 12px; letter-spacing: .1em; text-transform: uppercase; }
+.doc {
+  display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 16px;
+  width: min(100%, 628px); margin: 32px auto 0; padding: 16px 20px; text-decoration: none;
+  border: 1px solid var(--line); border-radius: 12px; background: rgba(255,255,255,.04);
+  transition: border-color .2s, background .2s;
+}
+.doc:hover, .doc:focus-visible { border-color: var(--pill); background: rgba(188,217,245,.08); }
+.doc + .doc { margin-top: 12px; }
+.play { width: 44px; height: 44px; border-radius: 50%; background: var(--red); display: grid; place-items: center; }
+.play::after { content: ""; margin-left: 3px; border-style: solid; border-width: 7px 0 7px 12px; border-color: transparent transparent transparent #fff; }
+.doc-text { display: grid; gap: 2px; min-width: 0; }
+.doc-text strong { font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--text); }
+.doc-text span { font-size: 12px; color: var(--muted); }
+.doc-go { color: var(--pill); font-size: 18px; transition: transform .2s; }
+.doc:hover .doc-go { transform: translateX(4px); }
+
+/* contact */
+.contact { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 32px; align-items: center; }
+.me { display: grid; grid-template-columns: auto 1fr; gap: 20px; align-items: center; }
+.avatar { width: clamp(130px, 22vw, 190px); aspect-ratio: 1; border-radius: 50%; overflow: hidden; border: 3px solid #fff; background: #222; }
+.avatar img { width: 100%; height: 100%; object-fit: cover; }
+.me-name { font-size: 12px; font-weight: 600; margin-top: 8px; }
+.me-age { font-size: 11px; color: var(--muted); }
+.socials { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.socials a { display: grid; grid-template-columns: 38px 1fr; align-items: center; gap: 12px; text-decoration: none; font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; }
+.socials b { width: 38px; height: 38px; border-radius: 50%; background: #fff; color: #000; display: grid; place-items: center; font-size: 11px; letter-spacing: 0; transition: transform .15s; }
+.socials a:hover b { transform: scale(1.1); }
+.socials a:hover span { text-decoration: underline; text-underline-offset: 4px; }
+.thanks { font-family: var(--font-display); font-size: clamp(54px, 10vw, 96px); line-height: .98; text-align: center; color: #6f7378; text-transform: uppercase; letter-spacing: .02em; }
+.past { margin-top: 40px; display: flex; flex-wrap: wrap; gap: 24px; }
+.past figure { margin: 0; width: min(100%, 240px); text-align: center; font-size: 11px; color: var(--muted); }
+.past img { aspect-ratio: 345 / 192; object-fit: cover; width: 100%; border-radius: 3px; border: 1px solid var(--line); }
+.past figcaption { margin-top: 6px; letter-spacing: .1em; }
+.contact-label { margin-bottom: 14px; }
+
+footer { margin-top: 28px; text-align: center; font-size: 11px; color: var(--muted); letter-spacing: .08em; }
+
+@media (max-width: 760px) {
+  .top .wrap { grid-template-columns: auto 1fr; }
+  .nav { justify-self: end; }
+  .nav a { padding: 6px 9px; font-size: 9px; letter-spacing: .08em; }
+  .hero { grid-template-columns: 1fr; }
+  .d-shape { max-width: 260px; }
+  .profile, .contact { grid-template-columns: 1fr; }
+  .portrait { max-width: 320px; margin-inline: auto; }
+  .two { grid-template-columns: 1fr; }
+  .grid { grid-template-columns: repeat(6, 1fr); grid-auto-rows: 56px; }
+  .t1 { grid-column: 1 / 4; grid-row: 1 / 5; }
+  .t2 { grid-column: 4 / 7; grid-row: 1 / 3; }
+  .t3 { grid-column: 4 / 7; grid-row: 3 / 5; }
+  .t4 { grid-column: 1 / 7; grid-row: 5 / 8; }
+  .t5 { grid-column: 1 / 4; grid-row: 8 / 12; }
+  .t6 { grid-column: 4 / 7; grid-row: 8 / 12; }
+  .t7 { grid-column: 1 / 7; grid-row: 12 / 16; }
+  .logos { grid-column: 1 / 7; grid-row: 16 / 19; }
+  .me { grid-template-columns: 1fr; justify-items: start; }
+}
+</style>
+
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <span></span>
+    <nav class="nav" aria-label="Sections">
+      <a href="#profil" data-nav="profil">Profil</a>
+      <a href="#project" data-nav="project">Project</a>
+      <a href="#contact" data-nav="contact">Contact Person</a>
+    </nav>
+    <span></span>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- HOME -->
+  <section class="view glow" id="v-home" data-view="home">
+    <div class="hero">
+      <div class="d-shape"><img src="img/hero.jpg" alt="Nahom Dereje"></div>
+      <div>
+        <div class="title-row">
+          <h1 class="title">Portfolio</h1>
+          <span class="year">2027</span>
+        </div>
+        <p class="role"><i></i> Video Editor &amp; 3D Motion Designer</p>
+      </div>
+    </div>
+    <ul class="menu">
+      <li><a href="#profil">Start</a></li>
+      <li><a href="#project">Options</a></li>
+      <li><a href="#contact">Exit</a></li>
+    </ul>
+    <p class="menu-hint">Start opens the profile. Options opens the 2027 projects. Exit goes to contact.</p>
+  </section>
+
+  <!-- PROFIL -->
+  <section class="view glow" id="v-profil" data-view="profil" hidden>
+    <div class="profile">
+      <div class="portrait">
+        <p class="hello">Hello, I am</p>
+        <p class="name">Nahom Dereje</p>
+        <div class="frame"><img src="img/profile.jpg" alt="Portrait of Nahom Dereje"></div>
+      </div>
+      <div>
+        <div class="about">
+          <h2 class="sec">About me</h2>
+          <p>Hi, I'm Nahom Dereje, a professional video editor and 3D motion designer specializing in YouTube, short films, Shorts, TikTok, Instagram Reels, short documentaries, podcasts and 3D animation.</p>
+          <p style="margin-top:10px">I create engaging, high-quality videos with cinematic edits, smooth transitions, captions and stunning 3D visuals using Premiere Pro, After Effects, DaVinci Resolve, CapCut and Blender. I'm ready to bring your ideas to life!</p>
+        </div>
+
+        <div class="block">
+          <h2 class="sec">Software skills</h2>
+          <div class="skills">
+            <div class="skill"><b class="s-pr">Pr</b><span>Premiere Pro</span></div>
+            <div class="skill"><b class="s-ae">Ae</b><span>After Effects</span></div>
+            <div class="skill"><b class="s-cc">CC</b><span>CapCut</span></div>
+            <div class="skill"><b class="s-dv">Dv</b><span>DaVinci Resolve</span></div>
+            <div class="skill"><b class="s-bl">Bl</b><span>Blender</span></div>
+          </div>
+        </div>
+
+        <div class="block two">
+          <div>
+            <h2 class="sec">Education</h2>
+            <div class="item"><span class="dot"></span>2020 - 2021
+              <strong>Andryas Film College</strong>
+            </div>
+          </div>
+          <div>
+            <h2 class="sec">Experience</h2>
+            <div class="item"><strong>5 years of work experience</strong>
+              <small>Video editing &amp; 3D motion design</small>
+            </div>
+            <div class="item" style="margin-top:20px">One Planet Media</div>
+            <div class="item" style="margin-top:20px"><a href="https://onenessacademy.edu.et/" target="_blank" rel="noopener" style="text-underline-offset:3px">Oneness Academy</a>
+              <small style="margin-top:6px">Created 200+ videos on Wanes</small>
+            </div>
+          </div>
+        </div>
+
+        <div class="block">
+          <h2 class="sec">Language (communication)</h2>
+          <div class="langs">
+            <div class="lang"><span>English</span><div class="bar"><i style="width:90%"></i></div><em>90%</em></div>
+            <div class="lang"><span>Amharic</span><div class="bar"><i style="width:100%"></i></div><em>100%</em></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECT -->
+  <section class="view glow" id="v-project" data-view="project" hidden>
+    <div class="heading"><h2>Shorts &amp; Reels <sup>Original vs edited</sup></h2></div>
+    <div class="reels">
+      <figure class="reel">
+        <video controls playsinline preload="metadata" poster="img/reel1.jpg" src="img/reel1.mp4"></video>
+        <figcaption><strong>Talking-head Short</strong><span>Amharic captions, keyword pop-ups, stock inserts and paper-texture cutaways.</span></figcaption>
+      </figure>
+      <figure class="reel">
+        <video controls playsinline preload="metadata" poster="img/reel2.jpg" src="img/reel2.mp4"></video>
+        <figcaption><strong>Street Reel</strong><span>Amharic captions, icon and cash overlays, glow effects and punch-in zooms.</span></figcaption>
+      </figure>
+    </div>
+
+    <div class="heading more"><h2>Logo animations</h2></div>
+    <div class="logos-row">
+      <figure class="logo-vid">
+        <video controls playsinline preload="metadata" poster="img/logo1.jpg" src="img/logo1.mp4"></video>
+        <figcaption><strong>The Light of the World</strong><span>Book title reveal with Amharic and English type.</span></figcaption>
+      </figure>
+      <figure class="logo-vid">
+        <video controls playsinline preload="metadata" poster="img/logo2.jpg" src="img/logo2.mp4"></video>
+        <figcaption><strong>Photo mosaic logo</strong><span>A wall of event photos that resolves into the logo.</span></figcaption>
+      </figure>
+      <figure class="logo-vid">
+        <video controls playsinline preload="metadata" poster="img/logo3.jpg" src="img/logo3.mp4"></video>
+        <figcaption><strong>N4ED logo reveal</strong><span>Clean logo build on a light background.</span></figcaption>
+      </figure>
+    </div>
+
+    <a class="doc" href="https://youtu.be/UCKV5XoVQXQ" target="_blank" rel="noopener">
+      <span class="play" aria-hidden="true"></span>
+      <span class="doc-text"><strong>Documentary</strong><span>Watch the full film on YouTube</span></span>
+      <span class="doc-go" aria-hidden="true">&rarr;</span>
+    </a>
+    <a class="doc" href="https://youtu.be/eMv4-vHCiqI" target="_blank" rel="noopener">
+      <span class="play" aria-hidden="true"></span>
+      <span class="doc-text"><strong>Short film</strong><span>Watch the full film on YouTube</span></span>
+      <span class="doc-go" aria-hidden="true">&rarr;</span>
+    </a>
+    <a class="doc" href="https://youtu.be/nFAq8WaR7-U" target="_blank" rel="noopener">
+      <span class="play" aria-hidden="true"></span>
+      <span class="doc-text"><strong>Podcast</strong><span>Watch the full episode on YouTube</span></span>
+      <span class="doc-go" aria-hidden="true">&rarr;</span>
+    </a>
+    <a class="doc" href="https://onenessacademy.edu.et/" target="_blank" rel="noopener">
+      <span class="play" aria-hidden="true"></span>
+      <span class="doc-text"><strong>Oneness Academy</strong><span>200+ videos created on Wanes</span></span>
+      <span class="doc-go" aria-hidden="true">&rarr;</span>
+    </a>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="view glow" id="v-contact" data-view="contact" hidden>
+    <div class="contact">
+      <div>
+        <h2 class="sec contact-label">Contact me</h2>
+        <div class="me">
+          <div>
+            <div class="avatar"><img src="img/contact.jpg" alt="Nahom Dereje in a blue blazer"></div>
+            <p class="me-name">Nahom Dereje</p>
+            <p class="me-age">24</p>
+          </div>
+          <ul class="socials">
+            <li><a href="https://www.instagram.com/nahom___dereje" target="_blank" rel="noopener"><b>IG</b><span>nahom___dereje</span></a></li>
+            <li><a href="https://t.me/nahita01" target="_blank" rel="noopener"><b>TG</b><span>nahita01</span></a></li>
+            <li><a href="https://youtube.com/@nahigvideo" target="_blank" rel="noopener"><b>YT</b><span>nahigvideo</span></a></li>
+            <li><a href="mailto:nahider41@gmail.com"><b>@</b><span style="text-transform:none;letter-spacing:.02em;overflow-wrap:anywhere">nahider41@gmail.com</span></a></li>
+          </ul>
+        </div>
+      </div>
+      <p class="thanks">Thank you<br>2027</p>
+    </div>
+  </section>
+
+</main>
+
+<script>
+(function () {
+  var views = ["home", "profil", "project", "contact"];
+  function show() {
+    var h = (location.hash || "").replace("#", "");
+    if (views.indexOf(h) < 0) h = "home";
+    views.forEach(function (v) {
+      var el = document.getElementById("v-" + v);
+      if (el) el.hidden = v !== h;
+    });
+    Array.prototype.forEach.call(document.querySelectorAll("[data-nav]"), function (a) {
+      if (a.getAttribute("data-nav") === h) a.setAttribute("aria-current", "page");
+      else a.removeAttribute("aria-current");
+    });
+    window.scrollTo(0, 0);
+  }
+  window.addEventListener("hashchange", show);
+  show();
+})();
+</script>
+
+</body>
+</html>
